@@ -1,0 +1,25 @@
+name: Compilar mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    name: Windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Compilar el mod
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+
+      - name: Subir el .geode
+        uses: actions/upload-artifact@v7
+        with:
+          name: silenciar-alertas
+          path: ${{ steps.build.outputs.build-output }}

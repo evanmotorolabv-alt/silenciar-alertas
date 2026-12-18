@@ -1,0 +1,72 @@
+{
+	"geode": "6.1.0",
+	"gd": {
+		"win": "2.2091"
+	},
+	"id": "dario.silenciar-alertas",
+	"name": "Silenciar Alertas",
+	"version": "v1.0.0",
+	"developer": "Dario",
+	"description": "Silencia las alertas del stream (Streamlabs, OBS, navegador...) al pasar cierto % de un nivel y las devuelve al morir.",
+	"tags": ["utility", "gameplay"],
+	"dependencies": {
+		"geode.node-ids": ">=v1.25.0"
+	},
+	"settings": {
+		"general-title": {
+			"type": "title",
+			"name": "General"
+		},
+		"enabled": {
+			"type": "bool",
+			"name": "Activado",
+			"description": "Enciende o apaga el mod sin tener que desinstalarlo.",
+			"default": true
+		},
+		"threshold": {
+			"type": "int",
+			"name": "Silenciar a partir del %",
+			"description": "Cuando llegues a este porcentaje en un nivel, se silencian los programas de la lista. Al morir y empezar de nuevo, vuelven a sonar.\n\nPuedes poner un % distinto para cada nivel desde el botón del menú de pausa.",
+			"default": 50,
+			"min": 1,
+			"max": 100,
+			"control": {
+				"arrows": true,
+				"arrow-step": 1,
+				"big-arrows": true,
+				"big-arrow-step": 5,
+				"slider": true,
+				"slider-step": 1,
+				"input": true
+			}
+		},
+		"apps": {
+			"type": "string",
+			"name": "Programas a silenciar",
+			"description": "Nombres de los .exe separados por comas, tal como salen en el Administrador de tareas (pestaña Detalles).\n\n- **obs64.exe**: OBS Studio y el motor de audio de Streamlabs Desktop\n- **Streamlabs OBS.exe / Streamlabs Desktop.exe**: Streamlabs Desktop\n- **chrome.exe, msedge.exe, firefox.exe, opera.exe**: si tienes las alertas abiertas en el navegador\n- **Discord.exe**: notificaciones de Discord\n\nOjo: se silencia todo el sonido de esos programas *para ti*; lo que se transmite al stream no cambia.",
+			"default": "obs64.exe, Streamlabs OBS.exe, Streamlabs Desktop.exe"
+		},
+		"practice": {
+			"type": "bool",
+			"name": "También en modo práctica",
+			"description": "Si está apagado, en modo práctica nunca se silencia nada.",
+			"default": false
+		},
+		"interface-title": {
+			"type": "title",
+			"name": "Interfaz"
+		},
+		"indicator": {
+			"type": "bool",
+			"name": "Indicador en pantalla",
+			"description": "Muestra un texto pequeño abajo a la izquierda (\"Alertas en silencio\") mientras están silenciadas. Si capturas el juego en el stream, tus viewers también lo verán.",
+			"default": true
+		},
+		"pause-button": {
+			"type": "bool",
+			"name": "Botón en el menú de pausa",
+			"description": "Agrega un botón en el menú de pausa para elegir el % de ese nivel en particular.",
+			"default": true
+		}
+	}
+}
